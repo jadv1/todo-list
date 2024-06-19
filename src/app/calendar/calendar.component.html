@@ -1,0 +1,7 @@
+<div>
+    <div><p>{{seletedDate.toLocaleDateString()}}</p></div>    
+    <mat-slide-toggle>Toggle me!</mat-slide-toggle>    
+    <!-- <mat-calendar></mat-calendar> -->
+     
+    <a [routerLink]="['/tasks', {date:seletedDate.toLocaleDateString()}]">Back to Tasks</a>
+</div>
