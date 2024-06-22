@@ -1,35 +1,78 @@
 import { Component } from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
+import {DatePipe, formatDate, registerLocaleData} from '@angular/common';
+import localeEs from '@angular/common/locales/es';
 
+registerLocaleData(localeEs, 'es');
 
 export interface PeriodicElement {
-  name: string;
-  position: number;
-  weight: number;
-  symbol: string;
+  fecha: string;
+  menu: string[];
+  sopas: string[];
+  guarni: string[];
+  ppcpl: string[];
+  salad: string[];
 }
 
-const ELEMENT_DATA: PeriodicElement[] = [
-  {position: 1, name: 'Hydrogen', weight: 1.0079, symbol: 'H'},
-  {position: 2, name: 'Helium', weight: 4.0026, symbol: 'He'},
-  {position: 3, name: 'Lithium', weight: 6.941, symbol: 'Li'},
-  {position: 4, name: 'Beryllium', weight: 9.0122, symbol: 'Be'},
-  {position: 5, name: 'Boron', weight: 10.811, symbol: 'B'},
-  {position: 6, name: 'Carbon', weight: 12.0107, symbol: 'C'},
-  {position: 7, name: 'Nitrogen', weight: 14.0067, symbol: 'N'},
-  {position: 8, name: 'Oxygen', weight: 15.9994, symbol: 'O'},
-  {position: 9, name: 'Fluorine', weight: 18.9984, symbol: 'F'},
-  {position: 10, name: 'Neon', weight: 20.1797, symbol: 'Ne'},
-];
+function addDataInit(){
+  let datecol = new Date('2024.06.18');
+  var ELEMENT_DATA: PeriodicElement[]=new Array();
+
+  
+
+  var lunch: {sp: string, guar: string, pp: string, ens: string} [] = [
+    {sp: 'f. negros', guar: 'arroz', pp: 'bonito', ens: 'boniato'},
+    {sp: 'f. negros', guar: 'arroz', pp: 'bonito', ens: 'boniato'}
+  ];
+
+  var diner: {sp: string, guar: string, pp: string, ens: string} [] = [
+    {sp: 'f. negros', guar: 'arroz', pp: 'bonito', ens: 'boniato'},
+    {sp: 'f. negros', guar: 'arroz', pp: 'bonito', ens: 'boniato'}
+  ];
+
+  
+
+  for (let i = 0; i < lunch.length; i++) {    
+    ELEMENT_DATA[i]={
+      fecha: formatDate((new Date().setDate(datecol.getDate()+i)), 'dd-MMM', 'es'), 
+      menu: [
+        'almuerzo',
+        'comida'], 
+      sopas: [
+        lunch[i].sp,
+        diner[i].sp],         
+      guarni: [
+        lunch[i].guar,
+        diner[i].guar],  
+      ppcpl: [
+        lunch[i].pp,
+        diner[i].pp],  
+      salad: [
+        lunch[i].ens,
+        diner[i].ens]
+    }
+  }
+
+  
+  return ELEMENT_DATA;
+}
+
 
 @Component({
   selector: 'app-table-filtering',  
   templateUrl: './table-filtering.component.html',
-  styleUrl: './table-filtering.component.css'
+  styleUrl: './table-filtering.component.css',
+  providers: [DatePipe]
 })
 export class TableFilteringComponent {
-  displayedColumns: string[] = ['position', 'name', 'weight', 'symbol'];
-  dataSource = new MatTableDataSource(ELEMENT_DATA);
+  displayedColumns: string[] = ['fecha', 'menu', 'sopas', 'guarnicn', 'ppcpl',  'salad'];
+
+  dataSource = new MatTableDataSource(addDataInit());    
+  
+  getDate(){
+    var dateCol=new Date('2024.06.18');
+    console.log(dateCol);
+  }
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
@@ -37,3 +80,4 @@ export class TableFilteringComponent {
   }
 
 }
+
