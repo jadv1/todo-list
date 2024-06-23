@@ -5,6 +5,7 @@ import {MatTabsModule} from '@angular/material/tabs';
 import { TaskListModule } from "../task-list/task-list.module";
 import { CalendarModule } from "../calendar/calendar.module";
 import { TableFilteringModule } from "../table-filtering/table-filtering.module";
+import { RouterModule } from '@angular/router';
 
 
 
@@ -17,7 +18,8 @@ import { TableFilteringModule } from "../table-filtering/table-filtering.module"
         MatTabsModule,
         TaskListModule,
         CalendarModule,
-        TableFilteringModule
+        TableFilteringModule,   
+        RouterModule
     ]
 })
 export class TabGroupBasicModule { }

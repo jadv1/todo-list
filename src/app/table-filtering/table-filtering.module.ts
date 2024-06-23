@@ -4,6 +4,7 @@ import { TableFilteringComponent } from './table-filtering.component';
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import { MatTableModule } from '@angular/material/table';
+import { RouterModule } from '@angular/router';
 
 
 
@@ -16,8 +17,8 @@ import { MatTableModule } from '@angular/material/table';
     CommonModule, 
     MatFormFieldModule, 
     MatInputModule,
-    MatTableModule 
-
+    MatTableModule,   
+    RouterModule
   ]
 })
 export class TableFilteringModule { }

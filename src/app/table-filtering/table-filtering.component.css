@@ -57,3 +57,16 @@ table {
     background-color: #6aa84f;
     color: rgb(255, 255, 255);
   }
+
+  div > a{
+    margin-left: 1em;
+    margin-right: 2em;   
+  }
+
+  #buttonmenu{    
+    padding-bottom: 1em;
+  }
+
+  table{
+    padding-bottom: 30px;
+  }
