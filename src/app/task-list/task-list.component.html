@@ -16,7 +16,7 @@
                 <th>Desayuno</th>
                 <th>Medicamento</th>
             </tr>
-            <tr  *ngFor="let task of tasks; let i = index" [class.even]="i%2==0" [class.odd]="i%2">
+            <tr  *ngFor="let task of tasks; let i = index" [class.even]="i%2==0" [class.odd]="i%2" [class.todaydate]="task.fecha2==todaydate">
                 <td>
                     <p>{{task.fecha}}</p>
                 </td>

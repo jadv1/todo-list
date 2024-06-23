@@ -12,3 +12,48 @@ table {
     width: 100%;
   }
   
+  .one {
+    background-color: rgb(255, 220, 168);
+    color: rgb(0, 0, 0);
+  }
+  
+  .two {
+    background-color: rgb(188, 255, 255);
+    color: rgb(2, 2, 2);
+  }
+
+  .three {
+    background-color: rgb(249, 255, 192);
+    color: rgb(0, 0, 0);
+  }
+
+  #menu{
+    background-color: #d9ead3;
+    color: rgb(0, 0, 0);
+  }
+  
+  #fecha{
+    padding-right: 0.5em;
+    background-color: #e7c3ff;
+    color: #2b2923;
+  }
+
+  #sopas{
+    background-color: #f4cccc;
+    color: rgb(0, 0, 0);
+  }
+
+  #garnish{
+    background-color: #1155cc;
+    color: rgb(255, 255, 255);
+  }
+
+  #pprincpl{
+    background-color: #dd7e6b;
+    color: rgb(255, 255, 255);
+  }
+
+  #salad{
+    background-color: #6aa84f;
+    color: rgb(255, 255, 255);
+  }
