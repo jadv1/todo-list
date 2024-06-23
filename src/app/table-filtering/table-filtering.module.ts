@@ -1,10 +1,12 @@
-import { LOCALE_ID, NgModule } from '@angular/core';
+import { LOCALE_ID, NgModule, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TableFilteringComponent } from './table-filtering.component';
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import { MatTableModule } from '@angular/material/table';
 import { RouterModule } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+
 
 
 
@@ -18,7 +20,8 @@ import { RouterModule } from '@angular/router';
     MatFormFieldModule, 
     MatInputModule,
     MatTableModule,   
-    RouterModule
-  ]
+    RouterModule,
+    MatIconModule
+  ]  
 })
 export class TableFilteringModule { }

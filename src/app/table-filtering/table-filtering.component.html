@@ -1,11 +1,11 @@
 <mat-form-field>
     <mat-label>FILTRAR</mat-label>
     <input matInput (keyup)="applyFilter($event)" placeholder="Ex. ium" #input>
-  </mat-form-field>
-  <div id="buttonmenu">
-    <a [routerLink]="['/filter']">MAXIMIZA</a>
-    <a [routerLink]="['/']">PANLLA PRINCIPAL</a>
+  </mat-form-field>  
+  <div id="buttonmenu">    
+    <a id="amax" (click)="settingEventjadv()" [routerLink]="['/filter']">MAXIMIZA</a>        
   </div>
+  <!-- <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="home" [routerLink]="['/']"></mat-icon> -->
   <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
 
     <!-- Position Column -->
@@ -25,17 +25,18 @@
       [class.one]="element.index%3==0"
       [class.two]="element.index%3==1"  
       [class.three]="element.index%3==2">
-        <div>{{element.menu[0]}}</div>{{element.menu[1]}} </td>
+        <div class="bdiv">{{element.menu[0]}}</div>{{element.menu[1]}} </td>
     </ng-container>    
   
     <!-- Name Column -->
     <ng-container matColumnDef="sopas">
-      <th id="sopas" mat-header-cell *matHeaderCellDef> SOPAS, POTAJES, CREMAS </th>
+      <th id="sopas" mat-header-cell *matHeaderCellDef> SOPAS, POTAJES, <br> CREMAS </th>
       <td mat-cell *matCellDef="let element"
       [class.one]="element.index%3==0"
       [class.two]="element.index%3==1"  
       [class.three]="element.index%3==2">
-       <div>{{element.sopas[0]}}</div>{{element.sopas[1]}} </td>
+        <div>{{element.sopas[0]}}</div>
+       {{element.sopas[1]}} </td>
     </ng-container>
   
     <!-- Weight Column -->

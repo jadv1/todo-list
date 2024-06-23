@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
 import {DatePipe, formatDate, registerLocaleData} from '@angular/common';
 import localeEs from '@angular/common/locales/es';
-import { A } from '@angular/cdk/keycodes';
+import $ from 'jquery';
 
 registerLocaleData(localeEs, 'es');
 
@@ -17,7 +17,7 @@ export interface PeriodicElement {
 }
 
 function addDataInit(){
-  
+
   var arrstrlunch: string[][]=[
     ['-','ARROZ', 'PATO', 'CALABAZA', '-'],
     ['-','ARROZ', 'BISTEC', 'CALABAZA', 'TOMATE',],
@@ -78,7 +78,9 @@ function addDataInit(){
     ['JUDÍAS', 'ARROZ', 'ROPA VIEJA RES', 'TOMATE', '-'],
     ['-','-','-','-','-'],
     ['-','-','ESPAGUETI - PERRO - QUESO', '-','-'],
-    ['F. NEGROS', 'ARROZ', 'BONITO', 'BONIATO', '-']
+    ['F. NEGROS', 'ARROZ', 'BONITO', 'BONIATO', '-'],
+    ['JUDÍAS', 'ARROZ', 'Pescado', 'PLATANO FRUTA', '-'],
+    ['F. NEGROS', 'ARROZ', 'revoltillo cebolla', 'platano fruta', '-']
   ]
 
   var arrstrdiner: string[][]= [
@@ -141,7 +143,9 @@ function addDataInit(){
     ['-','ARROZ', 'BISTEC POLLO', 'BONIATO', '-'],
     ['-','-','-','-','-'],
     ['-','ARROZ', 'CARNE PUERCO', 'MALANGA', '-'],
-    ['-','ARROZ', 'Picadillo pollo', 'Platano FRITO', '-']
+    ['-','-','-','-','-'],
+    ['frijoles negros', 'ARROZ', 'POLLO PICADO', 'Platano FRITO', '-'],
+    ['-','arroz', 'pescado', 'calabaza', '-']
   ]
 
   var lunch: {sp: string, guar: string, pp: string, ens: string} [] = new Array();
@@ -176,12 +180,9 @@ function addDataInit(){
         diner[i].ens]
     }
     
-  }
-
-  
+  }  
   return ELEMENT_DATA;
 }
-
 
 @Component({
   selector: 'app-table-filtering',  
@@ -200,5 +201,43 @@ export class TableFilteringComponent {
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 
+  settingEventjadv(){
+    // var ae = $('<a/>', {text: 'Hi!', href: '/filter'});
+    // $('#buttonmenu').append(ae);
+    // $("#amax").on("click", function() {
+    //   // $("#amax").hide();      
+      $("#prin").show(); 
+      $("mat-icon").show(); 
+    // });
+    // $("#amax").attr("href", "/filter");
+    // $("#prin").attr("display");
+    // $("#amax").trigger("click");
+    // $("#prin").removeAttr("display");
+    $("#amax").hide(); 
+    // $("#amax").click(function( event ) {
+    //   event.preventDefault();
+    //   $( this ).hide();
+    // });    
+  }
+  ngOnInit(): void {   
+    // <a id="prin" style="display: none;" [routerLink]="['/']">PANLLA PRINCIPAL</a>
+    var ae = $('<a/>', {
+      id: "prin", 
+      text: 'PANLLA PRINCIPAL', 
+      href: '/'}).css('margin-left', '1em').css('margin-right', '2em');
+      
+      // var ic = $('<mat-icon/>');
+      // ic.attr('aria-hidden', "false");      
+      // ic.attr('aria-label', "Example home icon");
+      // ic.attr('fontIcon', "home");
+
+      // ae.append(ic);
+  // var diva = $('<div/>').append(ae)
+    // $('#buttonmenu').append(ae);
+    $('#buttonmenu').append(ae);
+    $("#amax").hide(); 
+    // $("#prin").show(); 
+  }
+  
 }
 

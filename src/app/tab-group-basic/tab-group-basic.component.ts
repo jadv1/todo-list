@@ -6,5 +6,8 @@ import { Component } from '@angular/core';
   styleUrl: './tab-group-basic.component.css'
 })
 export class TabGroupBasicComponent {
-
+  ngOnInit(): void {   
+    // var ae = $('<a/>', {text: 'Hi!', href: '/filter'});
+    // $('#buttonmenu').append(ae);
+  }
 }

@@ -5,6 +5,7 @@ table {
   
   .fecha{
     padding-right: 0;
+    border-right: 0.01rem solid #b8c2d3;
   }
 
   .mat-mdc-form-field {
@@ -58,7 +59,7 @@ table {
     color: rgb(255, 255, 255);
   }
 
-  div > a{
+  div a{
     margin-left: 1em;
     margin-right: 2em;   
   }
@@ -70,3 +71,17 @@ table {
   table{
     padding-bottom: 30px;
   }
+
+  mat-icon:hover {
+    cursor: pointer;
+}
+
+td{
+  padding-left: 1em;
+  padding-right: 0.1em;
+}
+
+td div{
+  border-bottom: 0.01rem solid #b8c2d3;
+  
+}

@@ -7,6 +7,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import {MatDialogModule} from '@angular/material/dialog';
 import {MatTableModule} from '@angular/material/table';
 import { TabGroupBasicModule } from './tab-group-basic/tab-group-basic.module';
+import $ from 'jquery';
 
 
 @Component({
@@ -28,4 +29,5 @@ import { TabGroupBasicModule } from './tab-group-basic/tab-group-basic.module';
 
 export class AppComponent {
   title = 'todo-list';
+
 }

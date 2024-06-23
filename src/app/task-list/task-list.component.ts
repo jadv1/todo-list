@@ -13,7 +13,7 @@ export class TaskListComponent implements OnInit {
   ngOnInit(): void{
     this.initDesa() ;
     var date: Date = new Date(this.route.snapshot.params['date']);
-    console.log(date);
+    // console.log(date);
   }
   
   tasks: Task[]=[];
