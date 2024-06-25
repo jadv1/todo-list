@@ -6,6 +6,7 @@ import { TaskListModule } from "../task-list/task-list.module";
 import { CalendarModule } from "../calendar/calendar.module";
 import { TableFilteringModule } from "../table-filtering/table-filtering.module";
 import { RouterModule } from '@angular/router';
+import { GeneralRulesModule } from '../general-rules/general-rules.module';
 
 
 
@@ -19,7 +20,8 @@ import { RouterModule } from '@angular/router';
         TaskListModule,
         CalendarModule,
         TableFilteringModule,   
-        RouterModule
+        RouterModule,
+        GeneralRulesModule
     ]
 })
 export class TabGroupBasicModule { }
