@@ -1,3 +1,4 @@
+import { formatDate } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
@@ -13,31 +14,59 @@ export class TaskListComponent implements OnInit {
   ngOnInit(): void{
     this.initDesa() ;
     var date: Date = new Date(this.route.snapshot.params['date']);
-    // console.log(date);
+    // console.log(this.dateGen());
   }
   
   tasks: Task[]=[];
-  desa = ["jugo", "leche", "jugo", "Yogurt", "leche", "jugo",  "Yogurt"]  
-  week = ["Sábado", "Domingo", "Lunes", "martes", "miércoles", "jueve",  "viernes"] 
+  brkfast = ["jugo", "Yogurt", "leche", "Yogurt", "jugo", "jugo",  "leche"]  
+  indxbfst=4;
   fecha = []
   fecha2 = []
   todaydate: number=0;
+  dayOwk: Date | undefined;
 
   initDesa(){   
-    this.todaydate=(new Date()).getDate();
-    
-    let days = 0; 
-    while(days<15){   
-      for (let index = 0; index < this.desa.length; index++) {    
-        this.tasks[days] = new Task(this.desa[index])        
-        this.tasks[days].fecha=(days+15)+"-junio";
-        this.tasks[days].fecha2=(days+15);
-        this.tasks[days].week=this.week[index];
+    this.todaydate=(new Date()).getDate();    
+    this.dayOwk=new Date(this.dateGen());    
+    let days = 0;     
 
+    //Setting day param (last one) to 0 means one day less than first day of the month which is last day of the previous month.
+    var lastDayOfMonth = new Date(this.dayOwk.getFullYear(), this.dayOwk.getMonth()+1, 0);    
+    let nd=lastDayOfMonth.getDate()//lastDayOfMonth.getDay();
+    let index = 0;
+    let brkfastliquid="";
+    let dtfmtdate = 'dd - MMMM';
+    let dtfmtday = 'EEEE';
+    while(days<nd){   
+      // for (let index = 5; index < this.desa.length; index++) 
+        
+      while(index <this.brkfast.length){    
+        //Making first letter uppercase and the rest lowercase.
+        brkfastliquid=this.brkfast[this.indxbfst][0].toUpperCase()+this.brkfast[this.indxbfst].substring(1, this.brkfast[this.indxbfst].length).toLowerCase();
+
+        this.tasks[days] = new Task(brkfastliquid);
+        this.tasks[days].fecha=formatDate(this.dayOwk,dtfmtdate,'es');
+        this.tasks[days].fecha2=this.dayOwk.getDate(); 
+        this.tasks[days].week=formatDate(this.dayOwk,dtfmtday,'es');
+        this.dayOwk.setDate(this.dayOwk.getDate() + 1);            
+        
+        
+        
         days++;
-        if(30<days+15)
+        if(days>nd-1)
           break;
+        index++;
+
+        //Going through the array of breakfast.
+        if(this.indxbfst<this.brkfast.length-1){
+          this.indxbfst++;          
+        }
+        else{
+          this.indxbfst=0;
+        }
+        
       }
+      index=0;      
     }
   }
 
@@ -51,6 +80,12 @@ export class TaskListComponent implements OnInit {
       this.tasks = this.tasks.filter (task => task != existingTask);  
     }
     //this.tasks.push(existingTask)
+  }
+
+  dateGen():string{
+    let tmpdt=new Date();
+    let tmpdtformat = 'YYYY.MM';    
+    return formatDate(tmpdt,tmpdtformat,'es')+'.01'; // e.g.: --> '2025.03.01'
   }
 
 }

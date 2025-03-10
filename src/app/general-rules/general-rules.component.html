@@ -6,73 +6,107 @@
     <title>COSAS A SABER</title>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <link rel='stylesheet' type='text/css' media='screen' href='general-rules.component.css'>
-    <script src='main.js'></script>
-    
 </head>
 <body>
     <header>
-    <h1>COSAS A SABER</h1>
+    <h1>NORMAS GENERALES</h1>
     <div>
         <h2>            
         </h2>
         
         <h2>RUTINAS</h2>            
-        <ul class="a">            
-            <li>TOMAR LA PRESIÓN</li>
-            <li>SUMINISTRAR MEDICAMENTOS</li>
-            <li>DAR DESAYUNO</li>
-            <li>BAÑARLA</li>
-            <li>¡MOVER A GLADYS MÍNIMO CADA 2 HORAS DE LA SILLA!</li>
-            <li>¿CUÁNTO DINERO HAY?</li>
-            <li>PONERLA A COGER SOL POR LA MAÑANA</li>
-            <li>PONERLE MÚSICA</li>
-            <li>PONERLE LAS ÍNTIMAS DE DÍA Y LOS PAÑALES POR LA NOCHE</li>
+        <ul class="a">
+            <li *ngFor="let rut of rutinas;">
+                {{rut.toLocaleUpperCase()}}
+            </li>
         </ul>
     </div>
 </header>
 <main>
     <section>
         <h2>
-            Dr. Reinaldo:
-            <img src="/css/images/doctor.png" alt="foodJpg">
+            Dra. Roxina:
+            <img src="/css/images/doctora.png" alt="foodJpg">            
+            <div>
+                <div class="calciotab">
+                    <div class="datecell">{{prevdate}}</div> 
+                    <div class="datecell" [hidden]="toca">X</div>
+                    <div [hidden]="!toca">Suministrar Calcio</div>
+                </div>
+            </div>            
+            <div>
+                <div id="currdate" class="calciotab">
+                    <div class="datecell">{{f2}}</div> 
+                    <div class="datecell" [hidden]="!toca">X</div>
+                    <div class="datecell" [hidden]="toca">Suministrar Calcio</div>
+                </div>
+            </div>
+            <div>
+                <div class="calciotab">
+                    <div class="datecell">{{f1}}</div> 
+                    <div class="datecell" [hidden]="toca">X</div>
+                    <div [hidden]="!toca">Suministrar Calcio</div>
+                </div>
+            </div>
         </h2>
         <div class="bloque">
             <div class="pregunta">
                 <p>
-                    Respecto a la presión: <br>
+                    Respecto a la medicación: <br>
+                    <li>Su presión debe estar por debajo de <b>150/90</b> para considerarla normal</li>
+                    <li>El brazo a utilizar para medir la presión será el <b>DERECHO</b>.</li>
+                    <li>Por la mañana suministrarle media tableta de Amlodipino y una de multivitamina.</li>                    
+                    <li>Tomarle la presión <b>30min-40min DESPUÉS</b> de suministrarle el Amlodipino.</li>
+                    <li>Mandar valores a la doctora.</li>
+                    <li>Suministrar Memantina entre las 19:00-20:00 horas.</li>
+                    <li>Suministrar Calcio a las 20:00 horas en días alternos.</li>                    
+                    <li>Entre las 20:00-21:00 tomar de nuevo la presión y mandar valores a la doctora.</li>                                        
+                    <li>Al acostarla ponerle una gota de Monoprost en cada ojo.</li>
+                    <!-- <li>Su presión debe estar por debajo de <b>150/90</b> para considerarla normal, pero...</li>
                     <li>Cuando la máxima esté cercana a 100 y la mínima por debajo de 80, dele solo <b>Media Tableta</b>.<br></li>
-                    <li>Cuando la máxima esté igual o por encima de 120 y la mínima con 80 o por encima, dele la <b>Tableta Entera</b>.</li>
+                    <li>Cuando la máxima esté igual o por encima de 120 y la mínima con 80 o por encima, dele la <b>Tableta Entera</b>.</li> -->
                 </p>
             </div>
         </div>
         <div class="bloque">
             <div class="pregunta">
-                <p>A partir de las 6:00PM reducir el consumo de líquidos</p>            
+                <p>A partir de las 6:00PM reducir el consumo de líquidos.</p>            
             </div>
-        </div>        
+        </div>
+        <div class="bloque">
+            <div class="pregunta">
+                <p>Video sobre el la relación Cuidador-Paciente con Alzheimer que todo/a cuidador/ra deberá ver:</p>
+                <li><a href="https://www.youtube.com/watch?v=zmlDhAVOFps&list=PLgdobFpNy7LWQ2YWrc1RBx0KboivR76BB&index=11">Recomendaciones para Cuidadores (47:14min)</a></li>
+                <li><a href="https://www.youtube.com/watch?v=COHk1YFGBOI">Actividades de la vida diaria (11:50min)</a></li>
+                <div><p class="autor">Recomentado por el Dr. Reinaldo</p></div>
+            </div>
+        </div>                
 </section>     
+<!-- =============================== ASEO =============================== -->
     <section>
         <h2>
-            REFERENTE A LA COMIDA:
-            <img src="/css/images/food.png" alt="foodJpg">
+            REFERENTE AL ASEO:
+            <img src="/css/images/aseo.png" alt="aseo">
         </h2>
         <div class="bloque">
             <div class="pregunta">
-                <p>No utilizar los alimentos de Radamés (Arroz, frijoles, Aceite), pues los mismos son para su uso propio.</p>            
+                <p>Los culeros son solo para las noches. Durante el día usar íntimas.</p>
             </div>
         </div>
         <div class="bloque">
             <div class="pregunta">
-                <p>No utilizar los alimentos de Gladys (Arroz, frijoles, Aceite) para que el resto de la familia coma, pues los mismos son para su propia alimentación.</p>
+                <p>Quitar la dentadura postiza antes de acostarla a dormir en la noche.</p>
+                <div><p class="autor">Ivón</p></div>
             </div>
         </div>
         <div class="bloque">
             <div class="pregunta">
-                <p>La sopa: separar un poco de caldo y guardar el resto. No echar fideos a todo el caldo, pues los mismos se ponen blandos y agrios al pasar los días.</p>
+                <p>Hacer saber en el grupo si Gladys defecó durante el día y si fue mucho o poco.</p>
+                <div><p class="autor">Ivón</p></div>
             </div>
-        </div>    
-        </section>
-   
+        </div>
+    </section>
+    
 </main>
 </body>
 </html>

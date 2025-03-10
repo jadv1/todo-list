@@ -7,6 +7,7 @@ import { CalendarModule } from "../calendar/calendar.module";
 import { TableFilteringModule } from "../table-filtering/table-filtering.module";
 import { RouterModule } from '@angular/router';
 import { GeneralRulesModule } from '../general-rules/general-rules.module';
+import { ComidaModule } from '../comida/comida.module';
 
 
 
@@ -21,7 +22,8 @@ import { GeneralRulesModule } from '../general-rules/general-rules.module';
         CalendarModule,
         TableFilteringModule,   
         RouterModule,
-        GeneralRulesModule
+        GeneralRulesModule,
+        ComidaModule
     ]
 })
 export class TabGroupBasicModule { }

@@ -2,3 +2,30 @@
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+.mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+    color: rgb(255, 255, 255) !important; 
+    font-size: x-large !important;
+}
+
+.mdc-tab__text-label {
+    color: rgb(128, 137, 165) !important;     
+    /* font-size: large !important; */
+}
+/* .mdc-tab .mat-mdc-tab .mat-mdc-focus-indicator{
+    background-color: rgb(66, 30, 30) !important;
+}
+*/
+
+/* .mdc-tab--active <-- it works too! */
+.mdc-tab-indicator--active{
+    background-color: rgb(17, 116, 202) !important;
+} 
+
+/* .mdc-tab .mat-mdc-tab.mdc-tab--active{
+    background-color: rgb(21, 15, 102) !important;
+} */
+
+
+/* .mat-ripple .mat-mdc-tab-ripple{
+    background-color: rgb(85, 31, 31) !important;
+} */

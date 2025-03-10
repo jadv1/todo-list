@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>COSAS A SABER</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='comida.component.css'>
+    <script src='main.js'></script>    
+</head>
+<body>
+    <header>
+        <h1>Sobre la alimentación:</h1>
+    </header>
+<main>
+    <img src="/css/images/food.png" alt="foodJpg">    
+    <section>
+        <div class="bloque" *ngFor="let regl of reglasCocina; index as i">
+            <div class="pregunta" id="{{'preg_div'+i}}" *ngIf="i==0">                
+                <p>{{regl}}</p>
+                <li>{{licontent1}}</li>
+            </div>
+            <div class="pregunta" id="{{'preg_div'+i}}" *ngIf="i!=0">
+                <p>{{regl}}</p>
+            </div>
+        </div>
+    </section>       
+</main>
+</body>
+</html>

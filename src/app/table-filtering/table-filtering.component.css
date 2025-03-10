@@ -85,3 +85,7 @@ td div{
   border-bottom: 0.01rem solid #b8c2d3;
   
 }
+
+.capitalize {
+  text-transform: capitalize;
+}

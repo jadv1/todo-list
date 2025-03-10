@@ -14,7 +14,7 @@
                 <th>Fecha</th>
                 <th>Día</th>
                 <th>Desayuno</th>
-                <th>Medicamento</th>
+                <!-- <th>Medicamento</th> -->
             </tr>
             <tr  *ngFor="let task of tasks; let i = index" [class.even]="i%2==0" [class.odd]="i%2" [class.todaydate]="task.fecha2==todaydate">
                 <td>
@@ -29,9 +29,10 @@
                 </p>
                 
               </td>
-              <td>
-                <p [hidden]="i%2==0">Calcio</p>
-            </td>
+              <!-- <td>
+                <p [hidden]="i%2!=0">Calcio</p>
+            </td> -->
+            
               <!-- <td>
                 <button (click)="remove(task)" class="remove-button">X</button>
                 <button (click)="task.toggleIsDone()" class="done-button">

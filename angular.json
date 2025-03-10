@@ -13,6 +13,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
+            "allowedCommonJsDependencies": ["lodash"],
             "outputPath": "dist/todo-list",
             "index": "src/index.html",
             "browser": "src/main.ts",
@@ -31,7 +32,8 @@
               "src/styles.css"
             ],
             "scripts": [
-              "./node_modules/jquery/dist/jquery.min.js"
+              "./node_modules/jquery/dist/jquery.min.js",
+              "public/jscriptfiles/exampleJS1.js"
             ]
           },
           "configurations": {
@@ -91,7 +93,9 @@
               "@angular/material/prebuilt-themes/azure-blue.css",
               "src/styles.css"
             ],
-            "scripts": []
+            "scripts": [
+
+            ]
           }
         }
       }

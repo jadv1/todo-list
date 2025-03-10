@@ -7,7 +7,7 @@ import { GeneralRulesComponent } from './general-rules.component';
 @NgModule({
   declarations: [GeneralRulesComponent],
   imports: [
-    CommonModule
+    CommonModule    
   ],
   exports:[GeneralRulesComponent] 
 })

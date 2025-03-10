@@ -19,6 +19,26 @@ div.pregunta > p:before, div.pregunta > ul:before {
 	content: counter(par-num) ". ";
 	display:inline-flex
 }
+#currdate{
+	border-style: solid;
+	border-width: 1px;
+	border-color: #005cbb;
+	box-shadow: 2px 2px 3px slategray;
+	background-color: #bdd8f3;
+	width: 20em;
+}
+div.calciotab{
+	font-weight: lighter;
+	font-size: 0.9em;
+}
+.calciotab{	
+	display:inline-flex
+}
+div.datecell{
+	margin-left: 1em;	
+	margin-right: 1em;	
+}
+
 section {counter-reset: par-num}
 
 /* .idioma{font-style: italic} */
@@ -64,17 +84,18 @@ div.pregunta > p{
     margin-top:0; 
     margin-bottom:0;
     list-style-type: square;
+	font-size: 20px;
 } 
 
 ul.a {
-    list-style-type: square;
-  }
+    list-style-type: square;	
+}
 /*End YO */
 
 img{
 	/* vertical-align: text-top; */
     display: flow-root;
-	width:200px;
+	width:auto;
 	height:200px;
 	margin-left:20px;
 	margin-right:10px;
@@ -99,7 +120,54 @@ footer span{
 	padding-right: 5px;
 	line-height: 50px;
 }
+
+.autor{
+	margin: 0px;
+	margin-left: 18em;
+
+	font-style: italic;	
+}
 /* footer span#nombre, 
 footer span#hyphen, 
 footer span#ua{border: 0; padding:0}
 footer > a {color: lightgray} */
+
+/* &nbsp;    // Regular space */
+/* &ensp;    // Two spaces gap */
+/* &emsp;   // Four spaces gap */
+
+@media screen and (max-width:700px),  screen and (max-width:1920px){
+	.autor{
+		margin: 0px;
+		margin-left: 38em;
+	
+		font-style: italic;	
+	}
+}
+
+@media screen and (max-width:675px){
+	.autor{
+		margin-left: 28em;
+		margin: 0px;
+	
+		font-style: italic;	
+	}
+}
+
+@media screen and (max-width:500px){
+	.autor{
+		margin: 0px;
+		margin-left: 18em;
+	
+		font-style: italic;	
+	}
+}
+
+@media screen and (max-width:370px){
+	.autor{
+		margin: 0px;
+		margin-left: 13em;
+	
+		font-style: italic;	
+	}
+}

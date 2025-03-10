@@ -8,6 +8,10 @@ import { Component } from '@angular/core';
 export class TabGroupBasicComponent {
   ngOnInit(): void {   
     // var ae = $('<a/>', {text: 'Hi!', href: '/filter'});
-    // $('#buttonmenu').append(ae);
+    // $('#buttonmenu').append(ae);    
   }
+  labNormGe = 'NORMAs GENERALES'.toUpperCase();  
+  labComida = 'COMIDA'.toUpperCase();  
+  labAlmCom = 'ALMUERZO y COMIDA'.toUpperCase();
+  labDesa = 'DESAYUNO'.toUpperCase();  
 }
