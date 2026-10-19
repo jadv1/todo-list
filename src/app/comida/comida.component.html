@@ -1,30 +1,36 @@
 <!DOCTYPE html>
 <html>
-<head>
+  <head>
     <meta charset='utf-8'>
     <meta http-equiv='X-UA-Compatible' content='IE=edge'>
     <title>COSAS A SABER</title>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <link rel='stylesheet' type='text/css' media='screen' href='comida.component.css'>
-    <script src='main.js'></script>    
-</head>
-<body>
+    <script src='main.js'></script>
+  </head>
+  <body>
     <header>
-        <h1>Sobre la alimentación:</h1>
+      <h1>Sobre la alimentación:</h1>
     </header>
-<main>
-    <img src="/css/images/food.png" alt="foodJpg">    
-    <section>
-        <div class="bloque" *ngFor="let regl of reglasCocina; index as i">
-            <div class="pregunta" id="{{'preg_div'+i}}" *ngIf="i==0">                
+    <main>
+      <img src="/css/images/food.png" alt="foodJpg">
+      <section>
+        @for (regl of reglasCocina; track regl; let i = $index) {
+          <div class="bloque">
+            @if (i==0) {
+              <div class="pregunta" id="{{'preg_div'+i}}">
                 <p>{{regl}}</p>
                 <div id="note">{{licontent1}}</div>
-            </div>
-            <div class="pregunta" id="{{'preg_div'+i}}" *ngIf="i!=0">
+              </div>
+            }
+            @if (i!=0) {
+              <div class="pregunta" id="{{'preg_div'+i}}">
                 <p>{{regl}}</p>
-            </div>
-        </div>
-    </section>       
-</main>
-</body>
+              </div>
+            }
+          </div>
+        }
+      </section>
+    </main>
+  </body>
 </html>

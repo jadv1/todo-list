@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { CommonModule } from '@angular/common';
+
 import { TaskListModule } from './task-list/task-list.module'; 
 import { CalendarModule } from './calendar/calendar.module';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
@@ -13,15 +13,14 @@ import $ from 'jquery';
 @Component({
     selector: 'app-root',
     imports: [
-        RouterOutlet,
-        CommonModule,
-        TaskListModule,
-        CalendarModule,
-        MatSlideToggleModule,
-        MatDialogModule,
-        MatTableModule,
-        TabGroupBasicModule
-    ],
+    RouterOutlet,
+    TaskListModule,
+    CalendarModule,
+    MatSlideToggleModule,
+    MatDialogModule,
+    MatTableModule,
+    TabGroupBasicModule
+],
     templateUrl: './app.component.html',
     styleUrl: './app.component.css'
 })
