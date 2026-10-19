@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
 import {DatePipe, formatDate, registerLocaleData} from '@angular/common';
 import localeEs from '@angular/common/locales/es';
@@ -381,6 +381,7 @@ function addDataInit(){
     templateUrl: './table-filtering.component.html',
     styleUrl: './table-filtering.component.css',
     providers: [DatePipe],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TableFilteringComponent {

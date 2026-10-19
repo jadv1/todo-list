@@ -1,10 +1,11 @@
 import { formatDate } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
     selector: 'app-general-rules',
     templateUrl: './general-rules.component.html',
     styleUrl: './general-rules.component.css',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneralRulesComponent{  

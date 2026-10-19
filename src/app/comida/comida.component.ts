@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 declare function greet(): void;
 
@@ -6,6 +6,7 @@ declare function greet(): void;
     selector: 'app-comida',
     templateUrl: './comida.component.html',
     styleUrl: './comida.component.css',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ComidaComponent{

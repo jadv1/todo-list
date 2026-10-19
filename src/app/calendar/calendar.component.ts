@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
     selector: 'app-calendar',
@@ -6,6 +6,7 @@ import { Component, OnInit } from '@angular/core';
     // imports: [],
     templateUrl: './calendar.component.html',
     styleUrl: './calendar.component.css',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CalendarComponent implements OnInit {
