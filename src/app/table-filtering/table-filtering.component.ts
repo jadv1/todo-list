@@ -377,10 +377,11 @@ function addDataInit(){
 }
 
 @Component({
-  selector: 'app-table-filtering',  
-  templateUrl: './table-filtering.component.html',
-  styleUrl: './table-filtering.component.css',
-  providers: [DatePipe]
+    selector: 'app-table-filtering',
+    templateUrl: './table-filtering.component.html',
+    styleUrl: './table-filtering.component.css',
+    providers: [DatePipe],
+    standalone: false
 })
 export class TableFilteringComponent {
 [x: string]: any;

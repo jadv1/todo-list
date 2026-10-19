@@ -3,9 +3,10 @@ import { Component } from '@angular/core';
 declare function greet(): void;
 
 @Component({
-  selector: 'app-comida',
-  templateUrl: './comida.component.html',  
-  styleUrl: './comida.component.css'
+    selector: 'app-comida',
+    templateUrl: './comida.component.html',
+    styleUrl: './comida.component.css',
+    standalone: false
 })
 export class ComidaComponent{
   constructor(){}

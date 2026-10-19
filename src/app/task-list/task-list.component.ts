@@ -3,9 +3,10 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
-  selector: 'task-list',
-  templateUrl: './task-list.component.html',
-  styleUrl: './task-list.component.css'
+    selector: 'task-list',
+    templateUrl: './task-list.component.html',
+    styleUrl: './task-list.component.css',
+    standalone: false
 })
 export class TaskListComponent implements OnInit {
  

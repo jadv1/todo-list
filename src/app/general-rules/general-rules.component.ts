@@ -2,9 +2,10 @@ import { formatDate } from '@angular/common';
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-general-rules',  
-  templateUrl: './general-rules.component.html',
-  styleUrl: './general-rules.component.css'
+    selector: 'app-general-rules',
+    templateUrl: './general-rules.component.html',
+    styleUrl: './general-rules.component.css',
+    standalone: false
 })
 export class GeneralRulesComponent{  
   
