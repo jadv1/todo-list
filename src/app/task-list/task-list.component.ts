@@ -44,8 +44,13 @@ export class TaskListComponent implements OnInit {
         //Making first letter uppercase and the rest lowercase.
         brkfastliquid=this.brkfast[this.indxbfst][0].toUpperCase()+this.brkfast[this.indxbfst].substring(1, this.brkfast[this.indxbfst].length).toLowerCase();
 
-        this.tasks[days] = new Task(brkfastliquid);
-        this.tasks[days].fecha=formatDate(this.dayOwk,dtfmtdate,'es');
+        this.tasks[days] = new Task(brkfastliquid);        
+        if(formatDate(this.dayOwk,dtfmtdate,'en').substring(5,8)==="May"){//Para los meses de mayo (algunos dispositivos muestran mayonesa)
+          this.tasks[days].fecha=formatDate(this.dayOwk,dtfmtdate,'en').substring(0,4) + " mayo";          
+        }
+        else{
+          this.tasks[days].fecha=formatDate(this.dayOwk,dtfmtdate,'es');
+        }
         this.tasks[days].fecha2=this.dayOwk.getDate(); 
         this.tasks[days].week=formatDate(this.dayOwk,dtfmtday,'es');
         this.dayOwk.setDate(this.dayOwk.getDate() + 1);            

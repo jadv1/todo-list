@@ -1,12 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { test, expect } from '@playwright/test';
 
 import { ComidaComponent } from './comida.component';
 
-describe('ComidaComponent', () => {
+test.describe('ComidaComponent', () => {
   let component: ComidaComponent;
   let fixture: ComponentFixture<ComidaComponent>;
 
-  beforeEach(async () => {
+  test.beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ComidaComponent]
     })
@@ -17,7 +18,7 @@ describe('ComidaComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  test('should create', () => {
     expect(component).toBeTruthy();
   });
 });

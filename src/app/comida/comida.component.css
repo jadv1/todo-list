@@ -60,7 +60,7 @@ section{margin-top:80px}
 	margin-bottom:1ex
 } 
 /*YO (Si no, entonces no se asemeja para nada a la solución de la práctica)*/
-div.pregunta > p{	
+div.pregunta > p, div.pregunta > div{	
     margin-top:0; 
     margin-bottom:0;
     list-style-type: square;

@@ -18,7 +18,7 @@
         <div class="bloque" *ngFor="let regl of reglasCocina; index as i">
             <div class="pregunta" id="{{'preg_div'+i}}" *ngIf="i==0">                
                 <p>{{regl}}</p>
-                <li>{{licontent1}}</li>
+                <div id="note">{{licontent1}}</div>
             </div>
             <div class="pregunta" id="{{'preg_div'+i}}" *ngIf="i!=0">
                 <p>{{regl}}</p>
