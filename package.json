@@ -20,6 +20,8 @@
     "@angular/platform-browser": "^22.2.3",
     "@angular/platform-browser-dynamic": "^22.2.3",
     "@angular/router": "^22.2.3",
+    "chokidar": "^5.0.0",
+    "install-scripts": "^1.2.0",
     "jquery": "^3.7.1",
     "lodash-es": "^4.17.21",
     "rxjs": "~7.8.0",
