@@ -91,7 +91,7 @@ export class TaskListComponent implements OnInit {
 
   dateGen():string{
     let tmpdt=new Date();
-    let tmpdtformat = 'YYYY.MM';    
+    let tmpdtformat = 'yyyy.MM';    
     return formatDate(tmpdt,tmpdtformat,'es')+'.01'; // e.g.: --> '2025.03.01'
   }
 
