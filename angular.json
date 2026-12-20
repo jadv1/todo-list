@@ -13,6 +13,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "browser": "src/main.ts",
             "allowedCommonJsDependencies": ["lodash"],            
             "outputPath": {"base": "docs/", "browser": ""},
             "index": "src/index.html",
