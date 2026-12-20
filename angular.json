@@ -13,10 +13,9 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "allowedCommonJsDependencies": ["lodash"],
-            "outputPath": "dist/todo-list",
+            "allowedCommonJsDependencies": ["lodash"],            
+            "outputPath": {"base": "docs/", "browser": ""},
             "index": "src/index.html",
-            "browser": "src/main.ts",
             "polyfills": [
               "zone.js"
             ],
